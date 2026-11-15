@@ -1,5 +1,4 @@
 <div>
-    
     <!-- Content Wrapper. Contains page content -->
   <div class="content-wrapper">
     <!-- Content Header (Page header) -->
@@ -18,7 +17,7 @@
                   Dashboard</a>
                 </li>
               <li class="breadcrumb-item active">
-                <i class="fas fa-user mr-2"></i>
+                <i class="fas fa-user mr-1"></i>
                 @yield('title')
               </li>
             </ol>
@@ -60,7 +59,7 @@
           </div>
         </div>
         <div class="card-body">
-         ISI KONTEN
+         DATA USER
         </div>
         <!-- /.card-body -->
       </div>
@@ -68,5 +67,5 @@
     <!-- /.content -->
   </div>
   <!-- /.content-wrapper -->
-
+  
 </div>

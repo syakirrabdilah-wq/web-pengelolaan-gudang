@@ -15,18 +15,18 @@
           <!-- Add icons to the links using the .nav-icon class
                with font-awesome or any other icon font library -->
           <li class="nav-item">
-            <a href="#" class="nav-link active">
-              <i class="nav-icon fas fa-home"></i>
-              <p>
-                Dashboard
-              </p>
-            </a>
-          </li>
+            <a href="#" class="nav-link">
+                <i class="nav-icon fas fa-home"></i>
+                    <p>
+                        Dashboard
+                    </p>
+                </a>
+            </li>
          
           <li class="nav-header">SUPER ADMIN</li>
 
               <li class="nav-item">
-            <a href="#" class="nav-link">
+            <a wire:navigate href="{{ route('superadmin.user.index') }}" class="nav-link @yield('menuSuperadminUser')">
               <i class="nav-icon fas fa-user"></i>
               <p>
                 USER
@@ -35,7 +35,7 @@
           </li>
 
            <li class="nav-item">
-            <a href="#" class="nav-link">
+            <a wire:navigate href="{{ route('superadmin.kategori.index') }}" class="nav-link @yield('menuSuperadminKategori')">
               <i class="nav-icon fas fa-list"></i>
               <p>
                 KATEGORI
@@ -44,7 +44,7 @@
           </li>
 
            <li class="nav-item">
-            <a href="#" class="nav-link">
+            <a wire:navigate href="{{ route('superadmin.barang.index') }}" class="nav-link @yield('menuSuperadminBarang')">
               <i class="nav-icon fas fa-warehouse"></i>
               <p>
                 BARANG
