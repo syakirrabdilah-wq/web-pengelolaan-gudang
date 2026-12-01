@@ -23,7 +23,7 @@
             class="img-circle " alt="User Image">
 
             <p>
-              Alexander Pierce - Web Developer
+              ini untuk user
              <div>
               <span class="badge badge-success">Admin</span>
              </div>

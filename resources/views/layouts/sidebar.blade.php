@@ -47,7 +47,7 @@
             <a wire:navigate href="{{ route('superadmin.barang.index') }}" class="nav-link @yield('menuSuperadminBarang')">
               <i class="nav-icon fas fa-warehouse"></i>
               <p>
-                BARANG
+                BARANG 
               </p>
             </a>
           </li>
