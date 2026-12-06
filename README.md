@@ -8,15 +8,15 @@ Aplikasi web **Sistem Pencatatan Gudang Digital** untuk mencatat dan mengelola k
 
 | Login | Dashboard |
 |:---:|:---:|
-| ![Halaman login](docs/screenshots/login.png) | ![Dashboard superadmin](docs/screenshots/dashboard.png) |
+| ![Halaman login](docs/login.png) | ![Dashboard superadmin](docs/dashboard.png) |
 
 | Data Kategori | Data Barang |
 |:---:|:---:|
-| ![Halaman data kategori](docs/screenshots/kategori.png) | ![Halaman data barang](docs/screenshots/barang.png) |
+| ![Halaman data kategori](docs/kategori.png) | ![Halaman data barang](docs/barang.png) |
 
 **Manajemen User (khusus superadmin)**
 
-![Halaman manajemen user](docs/screenshots/manajemen-user.png)
+![Halaman manajemen user](docs/manajemen-user.png)
 
 ## Fitur
 
