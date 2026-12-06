@@ -3,8 +3,6 @@
 namespace App\Livewire\Superadmin\Kategori;
 
 use App\Models\Category;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Validation\Rule;
 use Livewire\Component;
 use Livewire\WithPagination;
@@ -76,7 +74,7 @@ class Index extends Component
         $this->authorizeAccess();
         $category = Category::findOrFail($categoryId);
 
-        if (Schema::hasTable('items') && DB::table('items')->where('category_id', $categoryId)->exists()) {
+        if ($category->items()->exists()) {
             session()->flash('error', 'Kategori tidak dapat dihapus karena masih digunakan oleh barang.');
 
             return;
