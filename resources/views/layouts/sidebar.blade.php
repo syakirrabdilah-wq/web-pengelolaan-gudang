@@ -15,7 +15,7 @@
           <!-- Add icons to the links using the .nav-icon class
                with font-awesome or any other icon font library -->
           <li class="nav-item">
-            <a href="#" class="nav-link">
+            <a wire:navigate href="{{ route('dashboard') }}" class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">
                 <i class="nav-icon fas fa-home"></i>
                     <p>
                         Dashboard
@@ -23,6 +23,7 @@
                 </a>
             </li>
          
+          @if (auth()->user()->role === 'superadmin')
           <li class="nav-header">SUPER ADMIN</li>
 
               <li class="nav-item">
@@ -33,9 +34,10 @@
               </p>
             </a>
           </li>
+          @endif
 
            <li class="nav-item">
-            <a wire:navigate href="{{ route('superadmin.kategori.index') }}" class="nav-link @yield('menuSuperadminKategori')">
+            <a wire:navigate href="{{ route('superadmin.kategori.index') }}" class="nav-link {{ request()->routeIs('superadmin.kategori.index') ? 'active' : '' }}">
               <i class="nav-icon fas fa-list"></i>
               <p>
                 KATEGORI
@@ -44,21 +46,10 @@
           </li>
 
            <li class="nav-item">
-            <a wire:navigate href="{{ route('superadmin.barang.index') }}" class="nav-link @yield('menuSuperadminBarang')">
+            <a wire:navigate href="{{ route('superadmin.barang.index') }}" class="nav-link {{ request()->routeIs('superadmin.barang.index') ? 'active' : '' }}">
               <i class="nav-icon fas fa-warehouse"></i>
               <p>
                 BARANG 
-              </p>
-            </a>
-          </li>
-
-             <li class="nav-header">ADMIN</li>
-            
-           <li class="nav-item">
-            <a href="#" class="nav-link">
-              <i class="nav-icon fas fa-warehouse"></i>
-              <p>
-                BARANG
               </p>
             </a>
           </li>
