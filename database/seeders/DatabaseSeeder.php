@@ -25,7 +25,7 @@ class DatabaseSeeder extends Seeder
             throw new RuntimeException('Set SUPERADMIN_EMAIL and SUPERADMIN_PASSWORD before running the database seeder.');
         }
 
-        User::updateOrCreate(
+        User::firstOrCreate(
             ['email' => $email],
             [
                 'name' => 'Superadmin',
