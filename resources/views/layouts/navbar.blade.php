@@ -1,4 +1,10 @@
 <!-- Navbar -->
+@php
+  $currentUser = auth()->user();
+  $profileRole = $currentUser->role === 'superadmin' ? 'Super Admin' : 'Admin';
+  $profileRoleBadge = $currentUser->role === 'superadmin' ? 'badge-warning' : 'badge-info';
+@endphp
+
   <nav class="main-header navbar navbar-expand navbar-white navbar-light">
     <!-- Left navbar links -->
     <ul class="navbar-nav">
@@ -12,22 +18,19 @@
 
       <li class="nav-item dropdown user-menu">
         <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">
-          <img src="{{ asset('adminlte3/dist/img/user2-160x160.jpg') }}" 
-          class="user-image img-circle " alt="User Image">
-          <span class="d-none d-md-inline">{{ auth()->user()->name }}</span>
+          <img src="{{ asset('adminlte3/dist/img/user2-160x160.jpg') }}"
+          class="user-image img-circle" alt="Foto profil {{ $currentUser->name }}">
+          <span class="d-none d-md-inline">{{ $currentUser->name }}</span>
         </a>
         <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
           <!-- User image -->
           <li class="user-header bg-primary">
             <img src="{{ asset('adminlte3/dist/img/user2-160x160.jpg') }}"
-            class="img-circle " alt="User Image">
+            class="img-circle" alt="Foto profil {{ $currentUser->name }}">
 
-             <p>
-              {{ auth()->user()->name }}
-             <div>
-              <span class="badge badge-success">{{ ucfirst(auth()->user()->role) }}</span>
-             </div>
-            </p>
+            <p class="mb-1">{{ $currentUser->name }}</p>
+            <span class="badge {{ $profileRoleBadge }}">{{ $profileRole }}</span>
+            <div class="mt-1"><small>{{ $currentUser->email }}</small></div>
           </li>
 
           <!-- Menu Footer-->
