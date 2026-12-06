@@ -1,58 +1,160 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# G-Zora Gudang
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi web **Sistem Pencatatan Gudang Digital** untuk mencatat dan mengelola kategori, barang, stok, dan akun pengguna gudang. Aplikasi ini menggantikan pencatatan manual (buku/Excel) dengan data yang tersimpan terpusat dan hak akses yang dibagi berdasarkan peran.
 
-## About Laravel
+> Proyek tugas kuliah (Mata Kuliah RPL-2, Politeknik Purbaya) berupa prototipe akademik. Data yang dipakai adalah data contoh (dummy).
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Tampilan Aplikasi
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+| Login | Dashboard |
+|:---:|:---:|
+| ![Halaman login](docs/screenshots/login.png) | ![Dashboard superadmin](docs/screenshots/dashboard.png) |
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+| Data Kategori | Data Barang |
+|:---:|:---:|
+| ![Halaman data kategori](docs/screenshots/kategori.png) | ![Halaman data barang](docs/screenshots/barang.png) |
 
-## Learning Laravel
+**Manajemen User (khusus superadmin)**
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+![Halaman manajemen user](docs/screenshots/manajemen-user.png)
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Fitur
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+- **Login dan kontrol akses** dengan email dan password. Percobaan login dibatasi (5 kali per 60 detik), sesi diregenerasi setelah login, dan halaman pengelolaan hanya bisa dibuka setelah login.
+- **Dashboard** yang menampilkan jumlah kategori dan barang. Superadmin juga melihat jumlah akun admin.
+- **Manajemen kategori**: cari, tambah, ubah, hapus. Nama kategori wajib dan unik. Kategori yang masih dipakai barang tidak dapat dihapus.
+- **Manajemen barang**: cari berdasarkan kode atau nama, filter per kategori, tambah, ubah, hapus. Kode barang unik, stok tidak boleh negatif, dan harga bersifat opsional.
+- **Manajemen akun admin** (khusus superadmin): cari, tambah, ubah, hapus. Password minimal 8 karakter dan disimpan dalam bentuk hash. Jika admin diedit tanpa password baru, password lama tetap dipakai. Superadmin tidak dapat menghapus akunnya sendiri.
+- **Konfirmasi hapus** pada kategori, barang, dan akun admin.
+- **Pagination** (10 data per halaman) dengan tema Bootstrap.
+- **Data contoh** melalui seeder: 8 kategori dan 24 barang.
 
-## Agentic Development
+## Peran dan Hak Akses
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+| Fitur | Superadmin | Admin |
+|---|:---:|:---:|
+| Dashboard | ✅ | ✅ |
+| Kategori | ✅ | ✅ |
+| Barang | ✅ | ✅ |
+| Manajemen akun admin | ✅ | ❌ |
+
+Pembatasan diterapkan pada route dengan middleware peran, dan aksi pada komponen Livewire juga memeriksa peran pengguna.
+
+## Teknologi
+
+- **Backend**: Laravel 13.17, PHP 8.3+
+- **Antarmuka interaktif**: Livewire 3 dan Blade
+- **UI**: AdminLTE 3 / Bootstrap
+- **Database**: MySQL/MariaDB
+- **Pengujian**: PHPUnit (`php artisan test`)
+
+## Persyaratan
+
+- PHP 8.3 atau lebih baru
+- Composer
+- MySQL/MariaDB (misalnya lewat Laragon)
+
+## Instalasi
+
+1. Clone repositori dan masuk ke foldernya.
+
+   ```bash
+   git clone https://github.com/syakirrabdilah-wq/web-pengelolaan-gudang.git
+   cd web-pengelolaan-gudang
+   ```
+
+2. Pasang dependensi PHP.
+
+   ```bash
+   composer install
+   ```
+
+3. Salin file environment dan buat application key.
+
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+
+4. Buat database kosong di MySQL, lalu atur koneksi di `.env`.
+
+   ```env
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=nama_database_anda
+   DB_USERNAME=root
+   DB_PASSWORD=
+   ```
+
+5. Atur akun superadmin di `.env`. Seeder membutuhkan kedua nilai ini dan akan berhenti dengan error jika kosong.
+
+   ```env
+   SUPERADMIN_EMAIL=superadmin@example.com
+   SUPERADMIN_PASSWORD=ganti-dengan-password-anda
+   ```
+
+6. Jalankan migrasi dan seeder.
+
+   ```bash
+   php artisan migrate --seed
+   ```
+
+7. Jalankan aplikasi, lalu buka `http://localhost:8000` dan login memakai akun superadmin di atas.
+
+   ```bash
+   php artisan serve
+   ```
+
+> Jika memakai Laragon, aplikasi juga dapat dibuka lewat virtual host Laragon tanpa `php artisan serve`.
+
+## Menjalankan Tes
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+php artisan test
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Tes mencakup login, pembatasan akses, dashboard, profil, CRUD kategori dan barang, validasi data, aturan akun admin, serta markup pagination.
 
-## Contributing
+## Struktur Singkat
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```
+app/
+  Http/Middleware/EnsureUserHasRole.php   # pembatasan akses berdasarkan peran
+  Livewire/
+    Auth/Login.php
+    Dashboard.php
+    Superadmin/{Kategori,Barang,User}/Index.php
+    Admin/Barang/Index.php
+  Models/{User,Category,Item}.php
+database/
+  migrations/                             # users, categories, items
+  seeders/                                # DatabaseSeeder, DummyInventorySeeder
+resources/views/                          # layout AdminLTE dan view Livewire
+routes/web.php
+tests/Feature/                            # tes alur MVP
+```
 
-## Code of Conduct
+## Model Data
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+- `users`: akun pengguna dengan kolom peran (`superadmin` atau `admin`).
+- `categories`: `name` (unik), `description` (opsional).
+- `items`: `code` (unik), `name`, `category_id` (foreign key ke `categories`, dengan `restrictOnDelete`), `unit`, `stock`, `price` (opsional).
 
-## Security Vulnerabilities
+Satu kategori dapat memiliki banyak barang, dan setiap barang terhubung ke satu kategori.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Status dan Rencana Pengembangan
 
-## License
+Fitur MVP (login, dashboard, CRUD kategori dan barang, manajemen akun admin) sudah berjalan. Hal berikut belum dikerjakan:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- [ ] Transaksi stok masuk/keluar dan riwayat perubahan stok
+- [ ] Peringatan stok menipis
+- [ ] Upload foto barang
+- [ ] Ekspor laporan (PDF/Excel)
+- [ ] Deployment dan CI/CD
+
+Saat ini stok diubah langsung pada data barang.
+
+## Pengembang
+
+M. Fatah Syakir A. (NIM 2502041), Teknik Informatika.
