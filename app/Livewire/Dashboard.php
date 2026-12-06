@@ -17,6 +17,6 @@ class Dashboard extends Component
             'categoryCount' => Category::count(),
             'itemCount' => Item::count(),
             'adminCount' => $isSuperadmin ? User::query()->where('role', 'admin')->count() : null,
-        ])->layout('layouts.app');
+        ])->layout('layouts.app', ['title' => 'Dashboard']);
     }
 }

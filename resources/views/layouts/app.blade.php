@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>G-Zora | @yield('title')</title>
+  <title>G-Zora | {{ $title ?? trim($__env->yieldContent('title')) }}</title>
 
   @include('layouts.style')
 
@@ -18,7 +18,11 @@
 
   @include('layouts.sidebar')
 
-  @yield('content')
+  @isset($slot)
+    {{ $slot }}
+  @else
+    @yield('content')
+  @endisset
 
   @include('layouts.footer')
 
