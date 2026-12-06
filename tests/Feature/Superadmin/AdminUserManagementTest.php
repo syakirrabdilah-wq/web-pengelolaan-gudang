@@ -65,4 +65,14 @@ class AdminUserManagementTest extends TestCase
             ->assertSee('staff@example.test')
             ->assertDontSee('root@example.test');
     }
+
+    public function test_admin_pagination_uses_bootstrap_markup_without_svg_arrows(): void
+    {
+        $this->actingAs(User::factory()->create(['role' => 'superadmin']));
+        User::factory()->count(11)->create(['role' => 'admin']);
+
+        Livewire::test(Index::class)
+            ->assertSee('page-link')
+            ->assertDontSee('fill-rule');
+    }
 }

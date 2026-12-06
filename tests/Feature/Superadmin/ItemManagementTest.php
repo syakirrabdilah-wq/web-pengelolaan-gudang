@@ -86,4 +86,15 @@ class ItemManagementTest extends TestCase
 
         $this->assertDatabaseMissing('items', ['code' => 'BRG-NEG']);
     }
+
+    public function test_item_pagination_uses_bootstrap_markup_without_svg_arrows(): void
+    {
+        $this->actingAs(User::factory()->create(['role' => 'admin']));
+        $category = Category::factory()->create();
+        Item::factory()->count(11)->for($category)->create();
+
+        Livewire::test(Index::class)
+            ->assertSee('page-link')
+            ->assertDontSee('fill-rule');
+    }
 }

@@ -64,4 +64,14 @@ class CategoryManagementTest extends TestCase
 
         $this->assertDatabaseMissing('categories', ['id' => $category->id]);
     }
+
+    public function test_category_pagination_uses_bootstrap_markup_without_svg_arrows(): void
+    {
+        $this->actingAs(User::factory()->create(['role' => 'admin']));
+        Category::factory()->count(11)->create();
+
+        Livewire::test(Index::class)
+            ->assertSee('page-link')
+            ->assertDontSee('fill-rule');
+    }
 }
